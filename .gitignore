@@ -10,8 +10,12 @@ __pycache__/
 
 # secrets & local config
 .env
+*.local.yaml
 
-# runtime data (index, uploads, logs)
+# runtime data (index, uploads, logs, databases)
 data/index/
 data/uploads/
+*.db
+*.db-shm
+*.db-wal
 .streamlit/
