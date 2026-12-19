@@ -1,0 +1,17 @@
+[
+  {"question": "How many days of paid annual leave do full-time employees receive?", "expected": "25 days"},
+  {"question": "How many annual leave days can be carried over and when do they expire?", "expected": "31 March"},
+  {"question": "What is the hotel cap in high-cost cities?", "expected": "250 USD"},
+  {"question": "Which form is used to report a security incident?", "expected": "SEC-INC-7"},
+  {"question": "How much is the home-office stipend?", "expected": "500 USD"},
+  {"question": "How long is parental leave for secondary caregivers?", "expected": "6 weeks"},
+  {"question": "What happens to unused leave days above the carry-over limit?", "expected": "POL-114"},
+  {"question": "Are alcohol expenses reimbursable?", "expected": "Alcohol is not reimbursable"},
+  {"question": "How many paid sick days do employees get per year?", "expected": "12 paid sick days"},
+  {"question": "How many days per week can employees work remotely?", "expected": "three days per week"},
+  {"question": "What is the daily meal reimbursement limit during business travel?", "expected": "60 USD"},
+  {"question": "What is Reciprocal Rank Fusion used for?", "expected": "Reciprocal Rank Fusion"},
+  {"question": "Which retrieval method helps when a query contains an exact identifier such as error E-4021?", "expected": "E-4021"},
+  {"question": "What kind of FAISS index performs exact inner-product search?", "expected": "flat inner-product index"},
+  {"question": "Which metrics are used to evaluate retrieval quality?", "expected": "mean reciprocal rank"}
+]

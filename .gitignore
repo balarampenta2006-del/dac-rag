@@ -1,0 +1,17 @@
+# virtual environments
+.venv/
+venv/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# secrets & local config
+.env
+
+# runtime data (index, uploads, logs)
+data/index/
+data/uploads/
+.streamlit/

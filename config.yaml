@@ -1,0 +1,168 @@
+# Gemini + FAISS Hybrid RAG — Configuration
+
+# This file supports all settings. Environment variables override YAML values.
+# Copy to config.local.yaml for local overrides (gitignored).
+
+# =============================================================================
+# Gemini API
+# =============================================================================
+gemini:
+  # API key (also from GEMINI_API_KEY or GOOGLE_API_KEY env var)
+  api_key: ""  
+  # Generation model (e.g., gemini-3.5-flash-lite, gemini-2.5-flash-lite)
+  gen_model: "gemini-3.5-flash-lite"
+  # Embedding model (e.g., gemini-embedding-001)
+  embed_model: "gemini-embedding-001"
+  # Embedding output dimension (128-3072 for gemini-embedding-001)
+  embed_dim: 768
+  # Free-tier throttling
+  embed_batch_size: 32
+  embed_min_interval: 0.7
+  # Retry settings
+  max_retries: 6
+
+# =============================================================================
+# Storage
+# =============================================================================
+storage:
+  # Base data directory (relative to project root or absolute)
+  data_dir: "./data"
+  # Index subdirectory (under data_dir)
+  index_dir: "index"
+  # Uploads subdirectory (under data_dir)
+  uploads_dir: "uploads"
+  # Golden set path (under data_dir)
+  golden_path: "golden.json"
+
+# =============================================================================
+# Chunking
+# =============================================================================
+chunking:
+  # Strategy: semantic | recursive | markdown | fixed
+  strategy: "semantic"
+  # --- Semantic chunking ---
+  breakpoint_percentile: 90.0
+  buffer_size: 1
+  min_chunk_chars: 300
+  max_chunk_chars: 1800
+  overlap_sentences: 1
+  # --- Recursive / Markdown / Fixed ---
+  chunk_size: 800
+  chunk_overlap: 120
+
+# =============================================================================
+# Retrieval
+# =============================================================================
+retrieval:
+  # Mode: hybrid | dense | bm25 | mmr
+  mode: "hybrid"
+  # Number of chunks to return
+  top_k: 5
+  # Candidate multiplier for hybrid/MMR (fetch_k = top_k * candidate_multiplier)
+  candidate_multiplier: 4
+  # --- Hybrid fusion ---
+  # alpha: 1.0 = dense only, 0.0 = BM25 only
+  alpha: 0.5
+  # fusion: rrf | weighted
+  fusion: "rrf"
+  rrf_k: 60
+  # --- MMR ---
+  # lambda: 1.0 = relevance only, 0.0 = diversity only
+  mmr_lambda: 0.5
+  # --- Reranking (NEW) ---
+  rerank:
+    enabled: false
+    # cross-encoder/ms-marco-MiniLM-L-6-v2, cohere/rerank-v3.5, etc.
+    model: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    top_k: 20
+    threshold: 0.0
+  # --- Query Expansion (NEW) ---
+  query_expansion:
+    enabled: false
+    # hyde | llm_rewrite | synonyms
+    method: "hyde"
+    num_queries: 3
+
+# =============================================================================
+# Generation
+# =============================================================================
+generation:
+  # System prompt template
+  system_prompt: |
+    You are a precise assistant that answers questions using ONLY the provided context excerpts.
+    - Cite the excerpts you use inline like [1], [2].
+    - If the context does not contain the answer, say you could not find it in the documents; do not guess or use outside knowledge.
+    - Be concise and well-structured. Use Markdown where it helps.
+  # Follow-up question rewriting
+  rewrite_followups: true
+  # Citation verification (NEW)
+  verify_citations: false
+  # Temperature (not used by Gemini 3+ models)
+  temperature: 0.0
+
+# =============================================================================
+# Evaluation
+# =============================================================================
+evaluation:
+  # Default k for hit@k
+  k: 4
+  # Default modes to evaluate
+  modes: ["dense", "bm25", "hybrid", "mmr"]
+  # Extended metrics
+  extended_metrics: false
+  # LLM-as-judge model
+  judge_model: "gemini-3.5-flash-lite"
+
+# =============================================================================
+# UI (Streamlit)
+# =============================================================================
+ui:
+  page_title: "Gemini RAG"
+  page_icon: "📚"
+  layout: "wide"
+  # Enable conversation persistence
+  persist_conversations: true
+  # Conversation storage path
+  conversations_db: "./data/conversations.db"
+  # Max messages in context for follow-up rewriting
+  max_history_messages: 6
+
+# =============================================================================
+# Caching
+# =============================================================================
+cache:
+  # Embedding cache
+  embeddings:
+    enabled: true
+    # Path for persistent cache (SQLite)
+    path: "./data/embedding_cache.db"
+    # Max entries (LRU)
+    max_entries: 10000
+  # Query cache
+  queries:
+    enabled: true
+    path: "./data/query_cache.db"
+    max_entries: 5000
+
+# =============================================================================
+# Observability
+# =============================================================================
+observability:
+  # Logging
+  logging:
+    level: "INFO"
+    format: "json"  # json | text
+    file: ""  # empty = stdout only
+  # Metrics (Prometheus)
+  metrics:
+    enabled: false
+    port: 9090
+    path: "/metrics"
+  # Health check
+  health:
+    enabled: true
+    path: "/healthz"
+  # Tracing (OpenTelemetry)
+  tracing:
+    enabled: false
+    endpoint: ""  # e.g., http://jaeger:4318/v1/traces
